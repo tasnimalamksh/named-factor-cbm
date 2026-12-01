@@ -1,0 +1,92 @@
+_base_: default.yaml
+dataset: stanford40
+data_root: ${STANFORD40_ROOT:-data/Stanford40}   # contains JPEGImages/ XMLAnnotations/ ImageSplits/
+val_fraction: 0.15                               # 4000 train images -> 3400 train / 600 val (stratified, seed 0)
+
+# class -> interacting-object categories (must be names in concepts/object_bank.yaml).
+# The FIRST entry is the class's canonical object (used by the benchmark and composition).
+# null = no interacting object.
+classes:
+  applauding: null
+  blowing_bubbles: [bubble wand]
+  brushing_teeth: [toothbrush]
+  cleaning_the_floor: [mop, broom]
+  climbing: null
+  cooking: [frying pan, cooking pot]
+  cutting_trees: [axe, chainsaw]
+  cutting_vegetables: [vegetables, knife]
+  drinking: [cup, bottle, wine glass]
+  feeding_a_horse: [horse]
+  fishing: [fishing rod]
+  fixing_a_bike: [bicycle, wrench]
+  fixing_a_car: [car, wrench]
+  gardening: [shovel, rake]
+  holding_an_umbrella: [umbrella]
+  jumping: null
+  looking_through_a_microscope: [microscope]
+  looking_through_a_telescope: [telescope]
+  playing_guitar: [guitar]
+  playing_violin: [violin]
+  pouring_liquid: [pitcher, bottle, cup]
+  pushing_a_cart: [shopping cart]
+  reading: [book, newspaper]
+  phoning: [mobile phone]
+  riding_a_bike: [bicycle, motorbike]
+  riding_a_horse: [horse]
+  rowing_a_boat: [boat, oar]
+  running: null
+  shooting_an_arrow: [bow]
+  smoking: [cigarette]
+  taking_photos: [camera]
+  texting_message: [mobile phone]
+  throwing_frisby: [frisbee]
+  using_a_computer: [laptop, computer monitor]
+  walking_the_dog: [dog]
+  washing_dishes: [dishes, sink]
+  watching_TV: [television]
+  waving_hands: null
+  writing_on_a_board: [whiteboard, pen]
+  writing_on_a_book: [book, pen]
+
+# Natural-language action phrases (two-branch CBM baseline and CLIP zero-shot only).
+action_phrases:
+  applauding: "a person applauding"
+  blowing_bubbles: "a person blowing soap bubbles"
+  brushing_teeth: "a person brushing their teeth"
+  cleaning_the_floor: "a person cleaning the floor"
+  climbing: "a person climbing"
+  cooking: "a person cooking"
+  cutting_trees: "a person cutting a tree"
+  cutting_vegetables: "a person cutting vegetables"
+  drinking: "a person drinking"
+  feeding_a_horse: "a person feeding a horse"
+  fishing: "a person fishing"
+  fixing_a_bike: "a person fixing a bike"
+  fixing_a_car: "a person fixing a car"
+  gardening: "a person gardening"
+  holding_an_umbrella: "a person holding an umbrella"
+  jumping: "a person jumping"
+  looking_through_a_microscope: "a person looking through a microscope"
+  looking_through_a_telescope: "a person looking through a telescope"
+  playing_guitar: "a person playing guitar"
+  playing_violin: "a person playing violin"
+  pouring_liquid: "a person pouring liquid"
+  pushing_a_cart: "a person pushing a cart"
+  reading: "a person reading"
+  phoning: "a person talking on the phone"
+  riding_a_bike: "a person riding a bike"
+  riding_a_horse: "a person riding a horse"
+  rowing_a_boat: "a person rowing a boat"
+  running: "a person running"
+  shooting_an_arrow: "a person shooting an arrow"
+  smoking: "a person smoking"
+  taking_photos: "a person taking photos"
+  texting_message: "a person texting on a phone"
+  throwing_frisby: "a person throwing a frisbee"
+  using_a_computer: "a person using a computer"
+  walking_the_dog: "a person walking a dog"
+  washing_dishes: "a person washing dishes"
+  watching_TV: "a person watching TV"
+  waving_hands: "a person waving their hands"
+  writing_on_a_board: "a person writing on a board"
+  writing_on_a_book: "a person writing in a book"

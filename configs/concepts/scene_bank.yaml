@@ -1,0 +1,151 @@
+# Scene factors (140): generic place and context phrases, scored as logit-scaled CLIP cosine
+# on the person-and-object-REMOVED view (the scene branch never sees the person).
+template: "a photo of {}"
+concepts:
+  # indoor domestic
+  - a kitchen
+  - a living room
+  - a bedroom
+  - a bathroom
+  - a dining room
+  - a hallway
+  - a staircase
+  - a laundry room
+  - a home office
+  - a garage
+  - a basement
+  - a balcony
+  - a porch
+  # indoor public / work
+  - an office
+  - a classroom
+  - a lecture hall
+  - a library
+  - a laboratory
+  - a hospital room
+  - a waiting room
+  - a conference room
+  - a computer lab
+  - a workshop
+  - a factory floor
+  - a warehouse
+  - a car repair shop
+  - a bicycle shop
+  - a restaurant
+  - a cafe
+  - a bar
+  - a fast food restaurant
+  - a supermarket
+  - a shopping mall
+  - a market stall
+  - a bakery
+  - a hotel lobby
+  - a museum
+  - an art gallery
+  - a theater stage
+  - a concert hall
+  - a music studio
+  - a recording studio
+  - a church interior
+  - a gym
+  - an indoor sports hall
+  - an indoor swimming pool
+  - a bowling alley
+  - an observatory
+  - a train station
+  - an airport terminal
+  - a subway platform
+  - a bus interior
+  - a car interior
+  # outdoor urban
+  - a city street
+  - a sidewalk
+  - a crosswalk
+  - a parking lot
+  - a highway
+  - a bridge
+  - a town square
+  - a building facade
+  - a brick wall
+  - a construction site
+  - a gas station
+  - a bus stop
+  - a rooftop
+  - an alley
+  - a skate park
+  - a playground
+  - a backyard
+  - a front yard
+  - a patio
+  # outdoor nature / rural
+  - a park
+  - a garden
+  - a vegetable garden
+  - a flower bed
+  - a lawn
+  - a meadow
+  - a farm
+  - a horse stable
+  - a paddock
+  - a barn
+  - an orchard
+  - a forest
+  - a woodland trail
+  - a jungle
+  - a mountain
+  - a rocky cliff
+  - a climbing wall
+  - a hillside
+  - a valley
+  - a desert
+  - a canyon
+  - a snowy landscape
+  - a ski slope
+  - a beach
+  - a sea shore
+  - the ocean
+  - a lake
+  - a river
+  - a pond
+  - a waterfall
+  - a marina
+  - a harbor
+  - a dock
+  # sport / events
+  - a running track
+  - a sports stadium
+  - a soccer field
+  - a basketball court
+  - a tennis court
+  - a baseball field
+  - a golf course
+  - an archery range
+  - a race course
+  - a bike path
+  - a dirt road
+  - a country road
+  - a campsite
+  - a picnic area
+  - an outdoor concert
+  - a festival crowd
+  - a parade
+  - a wedding
+  - a party
+  # sky / light / weather
+  - a night sky
+  - a clear blue sky
+  - a cloudy sky
+  - a sunset
+  - a rainy day
+  - a foggy day
+  - a snowstorm
+  - bright sunlight
+  - a dark room
+  # generic context
+  - a crowd of people
+  - an empty room
+  - a plain wall
+  - a window
+  - a doorway
+  - a table
+  - a desk

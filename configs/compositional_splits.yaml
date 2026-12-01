@@ -1,0 +1,12 @@
+# PRE-REGISTERED compositional-generalisation split.
+# Each group = classes that share verb structure (pose + relation) with distinct objects.
+# Protocol: hold out ONE class entirely from training (both orders -> two runs per group);
+# its logit is composed from the sibling's verb weights + the held-out object's factors.
+stanford40:
+  - [riding_a_horse, riding_a_bike]
+  - [playing_guitar, playing_violin]
+  - [cutting_trees, cutting_vegetables]
+  - [drinking, pouring_liquid]      # "structure-adjacent": pose differs more than the others
+voc2012:
+  - [ridinghorse, ridingbike]
+  - [phoning, takingphoto]          # hand-near-face structure, distinct handheld object

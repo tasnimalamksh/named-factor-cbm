@@ -1,0 +1,21 @@
+# Exact versions of the environment the code was verified with
+# (Python 3.11, NVIDIA driver 570 / CUDA 12.8, RTX 4090).
+# Install torch first for your CUDA version, e.g.
+#   pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1
+torchvision==0.24.1
+transformers==4.57.6        # OWLv2, SAM-2 (Sam2Model), CLIP  (needs >=4.56 for SAM-2; 5.x untested)
+accelerate==1.16.0
+safetensors==0.8.0
+ultralytics==8.4.62         # YOLO11x-pose
+opencv-python-headless==5.1.0.95
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.17.1
+scikit-learn==1.9.1
+PyYAML==6.0.4
+matplotlib==3.11.2
+pillow==13.0.0
+tqdm==4.70.1
+pytest==9.2.0

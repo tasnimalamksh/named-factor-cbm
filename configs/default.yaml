@@ -1,0 +1,74 @@
+# Global configuration. Every script takes --config (default: this file) and the
+# per-dataset config is merged on top (configs/<dataset>.yaml, key `_base_`).
+seed: 0
+
+paths:
+  features: ${RELCBM_FEATURES:-features}   # cached perception outputs (heavy models run once)
+  results: ${RELCBM_RESULTS:-results}      # every reported number traces to a JSON in here
+  debug: ${RELCBM_DEBUG:-debug}            # visual sanity-check renders
+  paper: ${RELCBM_PAPER:-paper}            # generated LaTeX tables / macros / figures
+
+models:
+  pose: weights/yolo11x-pose.pt                                 # ultralytics, auto-downloads
+  pose_fallback: weights/yolov8x-pose.pt
+  detector: google/owlv2-large-patch14-ensemble         # open-vocabulary detector
+  segmenter: facebook/sam2.1-hiera-large                # SAM-2 (transformers port)
+  clip: openai/clip-vit-large-patch14                   # CLIP ViT-L/14
+
+perception:
+  pose_match_iou: 0.3          # detected skeleton <-> GT person box
+  kpt_conf: 0.3                # a keypoint is "valid" above this confidence
+  pose_valid_min_kpts: 13      # instance flagged pose_valid if >= 13 valid keypoints
+  det_score_agnostic: 0.15     # class-agnostic object pass (deployable; headline results)
+  det_score_oracle: 0.10       # class-conditioned pass (oracle ablations only)
+  det_center_dist_H: 1.0       # object centre within 1.0 * person height of person centre
+  det_max_person_iou: 0.85     # ignore "objects" that are just the person box again
+  crop_pad: 0.10               # pad for person / object crops
+  scene_fill: inpaint          # inpaint | grey   (person+object removal for scene_only view)
+  mask_dilate_px: 7
+  inpaint_max_side: 512
+  clip_batch: 64
+  owl_text_template: "a photo of {}"
+
+factors:
+  predicates: configs/predicates.yaml
+  object_bank: configs/concepts/object_bank.yaml
+  scene_bank: configs/concepts/scene_bank.yaml
+  taxonomy: configs/affordance_taxonomy.yaml
+  clip_logit_scale: 100.0
+
+model:
+  pose_hidden: 96
+  rel_hidden: 96
+  interaction_rank: 8
+  gate_hidden: 26
+  support_hidden: 16
+
+train:
+  epochs: 200
+  patience: 20
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  alpha: {pose: 1.0, rel: 1.0, obj: 0.5, scene: 0.25}
+  alpha_support: 0.1
+  lambda_decorr: 0.5
+  beta_l1: 1.0e-4
+  scene_swap_p: 0.5            # concept-space context-swap augmentation
+  scene_neutral_p: 0.1         # counterfactual scene neutralisation (-> training mean)
+  device: cpu                  # the head is tiny; CPU is deterministic and takes seconds
+  seeds: [0, 1, 2, 3, 4]
+
+benchmark:
+  asset_area_range: [0.02, 0.6]
+  asset_min_solidity: 0.7
+  asset_clip_topk: 3           # category phrase must be in CLIP top-k on the asset crop
+  asset_min_side_px: 24
+  feather_px: 4
+  owl_degenerate_thr: 0.10     # OWLv2 must find the donor category in the paste region
+  clip_degenerate_topk: 5
+  tost_margin: 0.03
+  n_boot: 2000
+
+compositional:
+  calib_grid: 201              # calibrated-stacking constants swept for the seen-unseen curve

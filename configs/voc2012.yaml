@@ -1,0 +1,30 @@
+_base_: default.yaml
+dataset: voc2012
+data_root: ${VOC2012_ROOT:-data/VOCdevkit/VOC2012}   # contains JPEGImages/ Annotations/ ImageSets/Action/
+# Official Action `train` -> our train/val (image-disjoint early-stop split);
+# official Action `val` -> our test.  'other' and multi-label persons are excluded.
+val_fraction: 0.15
+
+classes:
+  jumping: null
+  phoning: [mobile phone]
+  playinginstrument: [guitar, violin]
+  reading: [book, newspaper]
+  ridingbike: [bicycle, motorbike]
+  ridinghorse: [horse]
+  running: null
+  takingphoto: [camera]
+  usingcomputer: [laptop, computer monitor]
+  walking: null
+
+action_phrases:
+  jumping: "a person jumping"
+  phoning: "a person talking on the phone"
+  playinginstrument: "a person playing a musical instrument"
+  reading: "a person reading"
+  ridingbike: "a person riding a bike"
+  ridinghorse: "a person riding a horse"
+  running: "a person running"
+  takingphoto: "a person taking a photo"
+  usingcomputer: "a person using a computer"
+  walking: "a person walking"

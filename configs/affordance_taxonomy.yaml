@@ -1,0 +1,20 @@
+# Affordance taxonomy used by the relational-shift benchmark (fixed before any benchmark result is computed).
+# Every interacting-object category maps to exactly one affordance group.
+# Group order == order of the 16 affordance phrases in concepts/object_bank.yaml.
+groups:
+  ridable:             [horse, bicycle, motorbike, boat, car, shopping cart]
+  handheld_device:     [mobile phone]
+  edible:              [vegetables, fruit]
+  stringed_instrument: [guitar, violin]
+  blade_tool:          [axe, chainsaw, knife]
+  drinking_vessel:     [cup, bottle, wine glass, pitcher]
+  readable:            [book, newspaper]
+  throwable:           [frisbee, ball]
+  cleaning_tool:       [mop, broom, toothbrush]
+  lens_device:         [camera, microscope, telescope]
+  writing_tool:        [pen, whiteboard]
+  kitchenware:         [cooking pot, frying pan, dishes, sink]
+  screen_device:       [laptop, computer monitor, television]
+  animal:              [dog]
+  held_to_mouth:       [bubble wand, cigarette]
+  handheld_tool:       [shovel, rake, fishing rod, oar, bow, umbrella, wrench]

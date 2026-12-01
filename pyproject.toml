@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relcbm"
+version = "1.0.0"
+description = "Named-factor concept bottlenecks for still-image action recognition (ICCIT 2026)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Md Tasnim Alam"}, {name = "Kushal Badal"}, {name = "Xiaohong Yuan"}, {name = "Kaushik Roy"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

@@ -1,0 +1,29 @@
+# Calibrated-sigmoid parameters sigma(k * (x - tau)) for the symbolic predicates.
+# Distances are in units of the person-box height H; angles in degrees.
+pose:
+  arms_raised:          {k: 20.0, tau: 0.05}    # x = max_side (shoulder_y - wrist_y)
+  hand_near_face:       {k: 20.0, tau: -0.25}   # x = -min_wrist dist(wrist, head)
+  hands_together:       {k: 25.0, tau: -0.15}   # x = -dist(l_wrist, r_wrist)
+  seated_knee_lo:       {k: 0.15, tau: 70.0}    # knee angle >= 70
+  seated_knee_hi:       {k: 0.15, tau: 110.0}   # knee angle <= 110
+  seated_gap:           {k: 25.0, tau: 0.15}    # |hip_y - knee_y| < 0.15
+  legs_astride:         {k: 15.0, tau: 0.35}    # x = |l_ankle_x - r_ankle_x|
+  mid_stride:           {k: 50.0, tau: 0.04}    # x = ankle_sep * |knee_l - knee_r| / 180
+  upright_torso:        {k: 0.2, tau: 20.0}     # x = -torso angle from vertical
+  torso_lean:           {k: 0.15, tau: 30.0}    # x = torso angle from vertical
+  crouched_hip:         {k: 20.0, tau: 0.6}     # hip_mid_y below 0.6 H
+  crouched_knee:        {k: 0.1, tau: 100.0}    # min knee angle < 100
+  arm_forward_dx:       {k: 20.0, tau: 0.25}
+  arm_forward_dy:       {k: 20.0, tau: 0.10}
+  lying_horizontal:     {k: 0.15, tau: 30.0}    # principal-axis angle to horizontal < 30
+
+relation:
+  hand_contact:         {k: 30.0, tau: -0.08}
+  bimanual_grip:        {k: 30.0, tau: 0.12}
+  object_near_face:     {k: 20.0, tau: -0.20}
+  person_on_top_below:  {k: 20.0, tau: 0.0}
+  person_on_top_overlap: {k: 20.0, tau: 0.3}
+  astride_between:      {k: 20.0, tau: -0.05}
+  astride_below:        {k: 20.0, tau: 0.0}
+  object_underfoot:     {k: 30.0, tau: 0.10}
+  angle_temperature:    4.0

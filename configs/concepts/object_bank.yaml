@@ -1,0 +1,70 @@
+# Object factors (63) = 47 category phrases + 16 class-agnostic affordance phrases,
+# scored as logit-scaled CLIP cosine against the OBJECT CROP.
+# `name` is the category key used everywhere else; `phrase` is the CLIP text.
+categories:
+  - {name: horse,            phrase: "a horse"}
+  - {name: bicycle,          phrase: "a bicycle"}
+  - {name: motorbike,        phrase: "a motorbike"}
+  - {name: boat,             phrase: "a boat"}
+  - {name: car,              phrase: "a car"}
+  - {name: shopping cart,    phrase: "a shopping cart"}
+  - {name: mobile phone,     phrase: "a mobile phone"}
+  - {name: vegetables,       phrase: "vegetables"}
+  - {name: fruit,            phrase: "a piece of fruit"}
+  - {name: guitar,           phrase: "a guitar"}
+  - {name: violin,           phrase: "a violin"}
+  - {name: axe,              phrase: "an axe"}
+  - {name: chainsaw,         phrase: "a chainsaw"}
+  - {name: knife,            phrase: "a kitchen knife"}
+  - {name: cup,              phrase: "a cup"}
+  - {name: bottle,           phrase: "a bottle"}
+  - {name: wine glass,       phrase: "a drinking glass"}
+  - {name: pitcher,          phrase: "a pitcher or kettle"}
+  - {name: book,             phrase: "a book"}
+  - {name: newspaper,        phrase: "a newspaper"}
+  - {name: frisbee,          phrase: "a frisbee"}
+  - {name: ball,             phrase: "a ball"}
+  - {name: mop,              phrase: "a mop"}
+  - {name: broom,            phrase: "a broom"}
+  - {name: toothbrush,       phrase: "a toothbrush"}
+  - {name: camera,           phrase: "a camera"}
+  - {name: microscope,       phrase: "a microscope"}
+  - {name: telescope,        phrase: "a telescope"}
+  - {name: pen,              phrase: "a pen"}
+  - {name: whiteboard,       phrase: "a whiteboard or blackboard"}
+  - {name: cooking pot,      phrase: "a cooking pot"}
+  - {name: frying pan,       phrase: "a frying pan"}
+  - {name: dishes,           phrase: "dirty dishes"}
+  - {name: sink,             phrase: "a sink"}
+  - {name: laptop,           phrase: "a laptop"}
+  - {name: computer monitor, phrase: "a computer monitor"}
+  - {name: television,       phrase: "a television"}
+  - {name: dog,              phrase: "a dog"}
+  - {name: bubble wand,      phrase: "a bubble wand"}
+  - {name: cigarette,        phrase: "a cigarette"}
+  - {name: shovel,           phrase: "a shovel"}
+  - {name: rake,             phrase: "a garden rake"}
+  - {name: fishing rod,      phrase: "a fishing rod"}
+  - {name: oar,              phrase: "an oar"}
+  - {name: bow,              phrase: "a bow for archery"}
+  - {name: umbrella,         phrase: "an umbrella"}
+  - {name: wrench,           phrase: "a wrench"}
+
+# One phrase per affordance group, same order as configs/affordance_taxonomy.yaml.
+affordances:
+  - {name: ridable,             phrase: "something a person can ride"}
+  - {name: handheld_device,     phrase: "a small handheld electronic device"}
+  - {name: edible,              phrase: "an edible item"}
+  - {name: stringed_instrument, phrase: "a stringed musical instrument"}
+  - {name: blade_tool,          phrase: "a tool with a blade"}
+  - {name: drinking_vessel,     phrase: "a vessel for drinking"}
+  - {name: readable,            phrase: "something readable"}
+  - {name: throwable,           phrase: "an object made to be thrown"}
+  - {name: cleaning_tool,       phrase: "a tool for cleaning"}
+  - {name: lens_device,         phrase: "a device with a lens"}
+  - {name: writing_tool,        phrase: "something used for writing"}
+  - {name: kitchenware,         phrase: "kitchenware for cooking or washing up"}
+  - {name: screen_device,       phrase: "an electronic screen"}
+  - {name: animal,              phrase: "a live animal"}
+  - {name: held_to_mouth,       phrase: "a small object held to the mouth"}
+  - {name: handheld_tool,       phrase: "a long-handled tool"}
