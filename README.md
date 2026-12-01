@@ -160,20 +160,6 @@ docs/               implementation notes, architecture figure
   sibling's object-category factors for those of the held-out object. Evaluation uses
   calibrated-stacking GZSL, with the calibration constant chosen on the validation split.
 
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@inproceedings{alam2026namedfactor,
-  title     = {Named-Factor Concept Bottlenecks for Still-Image Action Recognition:
-               Compositional Generalization, Faithful Attribution, and the Limits of Typed Structure},
-  author    = {Alam, Md Tasnim and Badal, Kushal and Yuan, Xiaohong and Roy, Kaushik},
-  booktitle = {Proceedings of the International Conference on Computer and Information Technology (ICCIT)},
-  year      = {2026}
-}
-```
-
 ## License
 
 This code is released under the MIT License (see [`LICENSE`](LICENSE)). Ultralytics YOLO is
